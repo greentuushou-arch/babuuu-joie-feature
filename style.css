@@ -34,7 +34,7 @@ section{padding:72px 20px;text-align:center}
 .fv__tag{position:absolute;font-size:15px;font-weight:700;background:var(--ink);color:var(--paper);padding:4px 12px;border-radius:3px;line-height:1.5}
 .fv__tag--car{left:12px;top:12px}
 .fv__tag--walk{right:calc(44% - 10px);bottom:12%}
-.fv__title{font-size:clamp(48px,14vw,92px);font-weight:700;line-height:1.15;letter-spacing:.02em}
+.fv__title{font-size:clamp(48px,14vw,92px);font-weight:700;line-height:1.15;letter-spacing:.02em;padding-left:.5em}
 .fv__title span,.fv__sub span,.h2 span,.closing__txt span{display:inline-block}
 .fv__sub{font-size:clamp(19px,5vw,26px);font-weight:700;margin-top:14px}
 .fv__lead{max-width:640px;margin:18px auto 0;font-size:17px}
