@@ -1,4 +1,5 @@
 :root{
+  --joie:#F2A900;
   --cream:#F4EFE7;
   --paper:#FFFDF9;
   --ink:#24211D;
@@ -62,7 +63,7 @@ section{padding:72px 20px;text-align:center}
 .flow__txt p:last-child{font-size:16px;color:var(--sub)}
 
 /* 診断 */
-.shindan{--joie:#FBAA1A;background:var(--joie)}
+.shindan{--joie:#F2A900;background:var(--joie)}
 .q{max-width:640px;margin:0 auto 28px;text-align:center}
 .q__ttl{font-size:18px;font-weight:700;margin-bottom:10px}
 .q__opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -250,3 +251,21 @@ section{padding:72px 20px;text-align:center}
 .reset{display:block;margin:26px auto 0;font:inherit;font-size:16px;font-weight:700;color:var(--ink);background:transparent;border:1.5px solid var(--ink);border-radius:999px;padding:13px 30px;cursor:pointer;transition:background .2s,color .2s}
 .reset::before{content:"";display:inline-block;width:12px;height:12px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;margin:0 10px -1px 0}
 .reset:hover{background:var(--ink);color:var(--joie)}
+
+/* 固定ヘッダー(白地なのでJoieはオレンジ文字ロゴ) */
+body{padding-top:60px}
+section,#shindan{scroll-margin-top:64px}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.topbar__in{max-width:var(--w);margin:0 auto;height:60px;display:flex;align-items:center;gap:12px;padding:0 16px}
+.topbar__home img{height:22px;width:auto}
+.topbar__home{display:block;transition:opacity .2s}
+.topbar__home:hover{opacity:.6}
+.topbar__x{width:1px;height:22px;background:var(--line)}
+.topbar__joie{height:26px;width:auto}
+.topbar__cta{margin-left:auto;background:var(--joie,#F2A900);color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:9px 18px;border-radius:999px;white-space:nowrap;transition:transform .2s,background .2s}
+.topbar__cta:hover{transform:translateY(-2px)}
+.fv__joie{position:absolute;left:14px;top:14px;width:clamp(64px,16vw,96px);height:auto}
+.fv__ph--car{position:absolute}
+@media (max-width:380px){.topbar__in{gap:9px;padding:0 12px}.topbar__home img{height:19px}.topbar__joie{height:22px}.topbar__cta{font-size:14px;padding:8px 13px}}
+.fv__ph .fv__joie{position:absolute;left:14px;top:14px;width:clamp(64px,16vw,96px);height:auto;object-fit:contain}
+.fv__kicker{border-left:0;padding-left:0}

@@ -8,7 +8,7 @@ body.v2{
   --accent:#F08C14;
   --blue:#2F6FD6;
   --gray:#3A3F45;
-  --joie:#FBAA1A;
+  --joie:#F2A900;
   --main:760px;
   background:#D9DDE2;
 }
@@ -141,3 +141,7 @@ body.v2{
   .v2 .it__price small{display:inline;margin-left:8px}
   .v2 .it__btn{max-width:260px;text-align:center}
 }
+
+.v2 .topbar__in{max-width:none;padding:0 28px}
+@media (min-width:1240px){.rail{top:calc(50% + 30px)}}
+.rail__home{display:inline-block;transition:opacity .2s}.rail__home:hover{opacity:.6}
