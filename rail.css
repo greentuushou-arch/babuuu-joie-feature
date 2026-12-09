@@ -1,0 +1,143 @@
+/* 両脇メニュー版：オレンジ×グレー＋少しブルー */
+body.v2{
+  --cream:#EEF0F2;
+  --paper:#FFFFFF;
+  --ink:#2A2E33;
+  --sub:#5E656D;
+  --line:#D6DADF;
+  --accent:#F08C14;
+  --blue:#2F6FD6;
+  --gray:#3A3F45;
+  --joie:#FBAA1A;
+  --main:760px;
+  background:#D9DDE2;
+}
+
+/* センターのカラム */
+.v2 .main{max-width:var(--main);margin:0 auto;background:var(--paper);overflow:hidden}
+.v2 .fv{background:var(--cream);max-width:none}
+.v2 .flow{background:var(--paper)}
+.v2 .age{background:var(--cream)}
+.v2 .photos{background:var(--paper)}
+.v2 .items{background:var(--cream)}
+.v2 .closing{background:var(--cream)}
+.v2 section{padding-left:24px;padding-right:24px}
+
+/* FV：グレーの面にオレンジとブルー */
+.v2 .fv__kicker{border-left-color:var(--line)}
+.v2 .fv__w b{color:var(--gray)}
+.v2 .fv__w--2 b,.v2 .fv__w--2 small{color:var(--blue)}
+.v2 .fv__w--3 b,.v2 .fv__w--3 small{color:var(--accent)}
+.v2 .fv__ph--walk{outline-color:var(--cream)}
+.v2 .fv__cta{background:var(--accent);color:#fff}
+.v2 .fv__cta:hover{background:var(--gray)}
+
+/* FVの英字：意味どおりに動く */
+.v2 .fv__w b{display:inline-block;transform-origin:left bottom}
+.v2 .fv__w:first-child b{animation:spin 1.1s .3s cubic-bezier(.3,.8,.3,1) both}
+.v2 .fv__w--2 b{animation:drift 1s .7s cubic-bezier(.2,.9,.25,1) both}
+.v2 .fv__w--3 b{animation:grow 1s 1.1s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes spin{from{transform:perspective(600px) rotateY(-360deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes drift{0%{transform:translateX(-70px);opacity:0}70%{transform:translateX(6px);opacity:1}100%{transform:none}}
+@keyframes grow{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+
+/* 流れる帯 */
+.v2 .mq{background:var(--gray);border:0}
+.v2 .mq__it{background:#fff;border-radius:10px;padding:10px 8px 12px}
+.v2 .mq__n{color:var(--ink)}
+.v2 .mq__p{color:var(--accent)}
+
+/* 理由 */
+.v2 .flow__when{color:var(--blue);border-bottom-color:var(--blue)}
+.v2 .pre{color:var(--blue)}
+
+/* 診断 */
+.v2 .shindan .pre{color:var(--ink)}
+.v2 .cd:not(.is-out):hover{transform:translateY(-6px) rotate(-3deg)}
+
+/* 年齢チャート：ベビーカー=ブルー、シート=オレンジ */
+.v2 .age__bar::before{background:var(--blue)}
+.v2 .age__bar--seat::before{background:var(--accent)}
+.v2 .age__bar::before{transform-origin:left;transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.8,.2,1) var(--dl,0ms)}
+.v2 .age__row.is-in .age__bar::before{transform:none}
+
+/* 商品 */
+.v2 .it__age{color:var(--blue)}
+.v2 .it__btn{background:var(--accent);color:#fff}
+.v2 .it__btn:hover{background:var(--gray)}
+.v2 .it__ph{transition:transform .3s}
+.v2 .it:hover .it__ph{transform:translateY(-4px)}
+.v2 .ph__n{color:var(--blue)}
+
+/* スクロールでふわっと */
+.v2 [data-rv]{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.v2 [data-rv].is-in{opacity:1;transform:none}
+
+/* 両脇メニュー(広い画面だけ) */
+.rail{display:none}
+@media (min-width:1240px){
+  .rail{display:block;position:fixed;top:50%;transform:translateY(-50%);width:220px;z-index:5}
+  .rail--l{left:max(16px,calc(50% - var(--main) / 2 - 260px))}
+  .rail--r{right:max(16px,calc(50% - var(--main) / 2 - 260px))}
+}
+.rail__logo{height:30px;width:auto}
+.rail__ttl{font-size:15px;font-weight:700;line-height:1.6;margin:14px 0 24px}
+.rail__nav{list-style:none;border-left:2px solid #C3C9D0}
+.rail__nav a{display:block;font-size:15px;font-weight:500;text-decoration:none;color:var(--sub);padding:9px 0 9px 16px;margin-left:-2px;border-left:2px solid transparent;transition:color .2s,border-color .2s,padding .2s}
+.rail__nav a:hover{color:var(--ink)}
+.rail__nav a.is-on{color:var(--ink);font-weight:700;border-left-color:var(--accent);padding-left:22px}
+.rail__meta{font-size:14px;color:var(--sub);margin-top:24px;line-height:1.7}
+.rail__cta{display:block;background:var(--joie);color:var(--ink);text-decoration:none;border-radius:14px;padding:20px 18px;font-size:22px;font-weight:700;line-height:1.35;transition:transform .2s}
+.rail__cta:hover{transform:translateY(-3px)}
+.rail__cta small{display:block;font-size:14px;margin-bottom:6px}
+.rail__cta span{display:inline-block;margin-top:12px;font-size:15px;background:var(--ink);color:#fff;border-radius:999px;padding:7px 18px}
+.rail__sub{font-size:14px;font-weight:700;color:var(--sub);margin:26px 0 8px}
+.rail__items{list-style:none}
+.rail__items a{display:grid;grid-template-columns:48px 1fr;gap:10px;align-items:center;text-decoration:none;padding:7px 0;border-top:1px solid #C9CED4}
+.rail__items img{width:48px;height:48px;object-fit:contain;background:#fff;border-radius:8px;padding:3px}
+.rail__items span{font-size:14px;font-weight:700;line-height:1.35}
+.rail__items small{display:block;font-size:12px;font-weight:500;color:var(--blue)}
+.rail__items b{display:block;font-family:Jost,sans-serif;font-weight:500;font-size:15px;color:var(--accent)}
+.rail__items i{font-style:normal;font-family:"Noto Sans JP";font-size:12px}
+.rail__items a:hover span{color:var(--accent)}
+
+/* スマホ：下に出る診断ボタン */
+.float-cta{position:fixed;left:50%;bottom:16px;transform:translate(-50%,120px);z-index:9;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:15px 28px;border-radius:999px;white-space:nowrap;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.float-cta::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--joie);margin:0 10px 1px 0;animation:blink 1.6s infinite}
+.float-cta.is-on{transform:translate(-50%,0)}
+@keyframes blink{50%{opacity:.25}}
+@media (min-width:1240px){.float-cta{display:none}}
+
+@media (prefers-reduced-motion:reduce){
+  .v2 [data-rv]{opacity:1;transform:none;transition:none}
+  .v2 .fv__w b{animation:none}
+  .v2 .age__bar::before{transform:none}
+}
+
+/* センター760pxに合わせてFVを調整 */
+.v2 .fv__title{font-size:clamp(44px,12.6vw,66px)}
+.v2 .fv__stage::before{content:"";position:absolute;right:-24px;bottom:-18px;width:56%;height:58%;background:var(--joie);border-radius:0 0 0 18px}
+@media (min-width:768px){
+  .v2 .fv__stage{height:660px;margin-bottom:44px}
+  .v2 .fv__w b{font-size:66px}
+  .v2 .fv__title{font-size:58px}
+  .v2 .fv{padding-bottom:80px}
+}
+.rail__cta span{display:table;margin-top:12px}
+
+/* 760pxカラム用：理由は左右交互、商品は横長カード */
+@media (min-width:768px){
+  .v2 .flow__list{grid-template-columns:1fr;gap:56px;max-width:680px}
+  .v2 .flow__item{grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+  .v2 .flow__item:nth-child(2) figure{order:2}
+  .v2 .flow__item figure{aspect-ratio:4/3;background:var(--cream)}
+  .v2 .flow__txt h3{font-size:24px}
+  .v2 .items__grid{grid-template-columns:1fr;max-width:680px}
+  .v2 .it{display:grid;grid-template-columns:250px 1fr;grid-template-rows:auto;column-gap:32px;align-items:center;text-align:left;padding:32px 0;border-bottom:0}
+  .v2 .it:last-child{border-bottom:1px solid var(--line)}
+  .v2 .it__ph{grid-row:1 / span 7;margin:0;height:250px}
+  .v2 .it__pts{margin:12px 0 0}
+  .v2 .it__price{padding-top:12px}
+  .v2 .it__price small{display:inline;margin-left:8px}
+  .v2 .it__btn{max-width:260px;text-align:center}
+}
