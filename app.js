@@ -6,7 +6,7 @@
     drift:   { name: 'スマバギ4WDドリフト フレックス', role: 'ベビーカー', price: 43780,  img: 'img/drift-cut.jpg',   url: BASE + 'bgoods-00393/' },
     pact:    { name: 'パクト プロ',                   role: 'ベビーカー', price: 24798,  img: 'img/pact-cut.jpg',    url: BASE + 'bgoods-00320/' },
     versiti: { name: 'バーシティ＋シブリングシート',   role: '2人乗りベビーカー', price: 107800, img: 'img/versiti-cut.jpg', url: BASE + 'bgoods-00435/' },
-    pivot:   { name: 'アイ・ピボット 360',            role: 'チャイルドシート', price: 39780,  img: 'img/pivot-cut.jpg',   url: BASE + 'bgoods-00512/' },
+    arc:     { name: 'アイ・アーク360',              role: 'チャイルドシート', price: 47799,  img: 'img/arc-cut.jpg',     url: BASE + 'bgoods-00233/?variantId=bgoods-00233-3' },
     grow:    { name: 'アイ・ピボット グロウ',          role: 'チャイルドシート', price: 44800,  img: 'img/grow-cut.jpg',    url: BASE + 'bgoods-00494/' },
     avana:   { name: 'アイ・アバーナ',                role: '上のお子さまのシート', price: 26280,  img: 'img/avana-cut.jpg',   url: BASE + 'bgoods-00279/' }
   };
@@ -15,7 +15,7 @@
     drift: '向きを変えずに横へ寄せられるドリフト機能と両対面で、お店の中や混んだ場所でも押しやすい1台です。',
     pact: '6.3kgで幅47cm。新生児から4歳ごろまで使えて、たたんで電車や車にもすっと持ち込めます。',
     versiti: '2人乗りでも縦に並ぶので、通路やエレベーターで幅をとりません。シートを外せば1人乗りにも。',
-    pivot: '360°回転で、ドア側に向けて正面から乗せ降ろし。新生児から4歳ごろまでのスタンダードです。',
+    arc: '360°回転で、ドア側に向けて正面から乗せ降ろし。ドア側の衝撃に備えるパネルと、日差しをよけるキャノピー付きです。',
     grow: '回転式のまま、新生児から10歳ごろまで。買い替えなしで長く使えます。',
     avana: '上のお子さまには、15か月から12歳ごろまで使えるジュニアシートを。'
   };
@@ -33,7 +33,7 @@
       else list.push(a.want === 'turn' ? 'drift' : 'pact');
     }
     if (a.kind !== 'stroller') {
-      list.push(a.want === 'long' ? 'grow' : 'pivot');
+      list.push(a.want === 'long' ? 'grow' : 'arc');
       if (a.family === 'two') list.push('avana');
     }
     return list;
@@ -64,7 +64,7 @@
   }
 
   var STROLLERS = ['drift', 'pact', 'versiti'];
-  var SEATS = ['pivot', 'grow', 'avana'];
+  var SEATS = ['arc', 'grow', 'avana'];
   var cands = document.querySelectorAll('.cd');
 
   /* 答えに合わせて、候補の6台をしぼって見せる */
