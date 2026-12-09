@@ -58,7 +58,8 @@
     void result.offsetWidth;
     result.innerHTML =
       '<p class="pre">あなたにおすすめ</p>' +
-      '<div class="result__list">' + list.map(card).join('') + '</div>';
+      '<div class="result__list">' + list.map(card).join('') + '</div>' +
+      '<button type="button" class="reset">もう一度診断する</button>';
     result.classList.add('is-in');
   }
 
@@ -82,6 +83,23 @@
   }
 
   var shown = false;
+
+  var WAIT = result.innerHTML;
+
+  /* 答えをすべて消して、診断の最初に戻る */
+  function reset() {
+    answers = {};
+    shown = false;
+    document.querySelectorAll('.q button').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+    result.classList.remove('is-in');
+    result.innerHTML = WAIT;
+    narrow();
+    document.getElementById('shindan').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  result.addEventListener('click', function (e) {
+    if (e.target.closest('.reset')) reset();
+  });
 
   document.querySelectorAll('.q').forEach(function (q) {
     var key = q.getAttribute('data-q');
