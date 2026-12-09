@@ -62,6 +62,27 @@
     result.classList.add('is-in');
   }
 
+  var STROLLERS = ['drift', 'pact', 'versiti'];
+  var SEATS = ['pivot', 'grow', 'avana'];
+  var cands = document.querySelectorAll('.cd');
+
+  /* 答えに合わせて、候補の6台をしぼって見せる */
+  function narrow() {
+    var keep = STROLLERS.concat(SEATS);
+    if (answers.kind === 'stroller') keep = STROLLERS.slice();
+    if (answers.kind === 'seat') keep = SEATS.slice();
+    if (answers.family === 'one') keep = keep.filter(function (k) { return k !== 'versiti' && k !== 'avana'; });
+    if (answers.family === 'two') keep = keep.filter(function (k) { return k !== 'drift' && k !== 'pact'; });
+    if (answers.kind && answers.family && answers.want) keep = pick(answers);
+    cands.forEach(function (c) {
+      var on = keep.indexOf(c.getAttribute('data-k')) !== -1;
+      c.classList.toggle('is-out', !on);
+      c.classList.toggle('is-pick', on && keep.length < 4);
+    });
+  }
+
+  var shown = false;
+
   document.querySelectorAll('.q').forEach(function (q) {
     var key = q.getAttribute('data-q');
     var buttons = q.querySelectorAll('button');
@@ -70,7 +91,12 @@
       b.addEventListener('click', function () {
         buttons.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
         answers[key] = b.getAttribute('data-v');
+        narrow();
         render();
+        if (!shown && answers.kind && answers.family && answers.want) {
+          shown = true;
+          setTimeout(function () { result.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 250);
+        }
       });
     });
   });
